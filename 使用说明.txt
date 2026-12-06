@@ -1,0 +1,14 @@
+Word 划词翻译
+
+1. 双击「Word划词翻译.exe」，在 Windows 桌面版 Microsoft Word 或 WPS 文字中打开真题。
+2. 用鼠标或键盘选中英文单词、短语或句子。稍等片刻，选区下方会显示按上下文翻译的简体中文。页面下方空间不足时，译文会显示在选区上方。
+3. 点击正文其他位置取消选中，译文会立即收起。再次选中刚翻译过的内容时，本次运行会复用已得到的译文。
+4. 右键单击任务栏右下角的工具图标，可以暂停、继续或退出。若看不到图标，请展开系统托盘。
+
+第一次划词时需要加载本地模型。翻译过程中会显示「正在翻译…」。文档选区和周围文字在本机处理，译文浮层不会写入文档。保留程序旁边的「本地翻译」文件夹，移动工具时请一起移动整个目录。
+
+本地组件
+llama.cpp Windows CPU x64（b7524）
+https://github.com/ggml-org/llama.cpp/releases/tag/b7524
+Qwen2.5-1.5B-Instruct-GGUF（Q4_K_M）
+https://modelscope.cn/models/Qwen/Qwen2.5-1.5B-Instruct-GGUF
