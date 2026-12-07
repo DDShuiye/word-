@@ -2,15 +2,15 @@
 
 | 组件 | 本地证据及上游 | 许可证 |
 | --- | --- | --- |
-| llama.cpp、ggml、mtmd | 原使用说明记录 Windows x64 CPU b7524，官方发布对应提交 5ee4e43。本地 EXE/DLL 无 Authenticode 签名，仍待逐文件比对。[官方发布](https://github.com/ggml-org/llama.cpp/releases/tag/b7524) | MIT |
-| libcurl | DLL 版本资源为 8.6.0，签名状态 UnknownError，旧检查记录指向 curl-for-win 自签名链。确切构建及官方包内文件哈希待比对。[Windows 上游](https://curl.se/windows/) | curl License。现存许可证副本年份至 2025，不能据此确认旧构建的完整许可清单。 |
+| llama.cpp、ggml、mtmd | Windows x64 CPU b7524，提交 5ee4e43。官方 ZIP `llama-b7524-bin-win-cpu-x64.zip` 的 SHA-256 为 `6a01d72ec6fd000da974b8ab553f71dff594a10991ec36394ca103bbdf79a644`，已核验。本机运行时的 16 个 EXE/DLL 全部与包内对应文件匹配。[官方发行](https://github.com/ggml-org/llama.cpp/releases/tag/b7524) | MIT |
+| libcurl | 本地版本 8.6.0。b7524 官方构建配置引用 curl-for-win `8.6.0_6`，本地 DLL 与 b7524 包内的 DLL 哈希一致。该包内的 `LICENSE-curl` 也与本地副本一致。单独打包该 DLL 时，仍须核对其编译进的第三方库授权及通知。[下载配置](https://github.com/ggml-org/llama.cpp/blob/b7524/.github/actions/windows-setup-curl/action.yml) · [curl 许可证](https://curl.se/docs/copyright.html) | curl License |
 | Qwen2.5-1.5B-Instruct-GGUF | Q4_K_M。旧下载脚本指向 Qwen ModelScope 仓库。本地哈希与脚本及 [Qwen 官方文件](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf)公开值一致。 | Apache-2.0 |
-| OpenMP | libomp140.x86_64.dll 产品版本 5.0，Windows 签名有效。确切安装包待确认。 | 再分发条款待核 |
-| cpp-httplib、nlohmann/json、linenoise | 本地运行时附带许可证，具体版本待确认。 | 前两者为 MIT，linenoise 为 BSD 三条款许可。 |
+| OpenMP | 本地 `libomp140.x86_64.dll` 与 b7524 包内文件一致。发行工作流从 Visual Studio 2022 Enterprise 的 `debug_nonredist` 目录复制它。[b7524 工作流](https://github.com/ggml-org/llama.cpp/blob/b7524/.github/workflows/release.yml) | 该 DLL 排除在项目再分发范围之外。[Microsoft OpenMP 文档](https://learn.microsoft.com/en-us/cpp/build/reference/openmp-enable-openmp-2-0-support?view=msvc-170) |
+| cpp-httplib、nlohmann/json、linenoise | b7524 包附带三者的许可证，均与本机运行时中的副本哈希一致。组件的具体版本未单独确认。 | 前两者为 MIT，linenoise 为 BSD 两条款许可（BSD-2-Clause）。 |
 
-现有许可证原件随本机运行时保存。发布运行时前须核对选定构建及其配套依赖的再分发条款，并保留对应许可和版权声明。
+Git 仓库提供应用源码、构建说明及上游引用。二进制和模型由读者从相应上游获取。本地第三方许可证原件随本机运行时保存。将来如另行发布安装包，须为实际随包分发的文件核对许可及附带声明。
 
-[curl 8.6.0 安全公告](https://curl.se/docs/vuln-8.6.0.html)列有已知漏洞，实际影响取决于构建及使用路径。[llama.cpp 安全公告](https://github.com/ggml-org/llama.cpp/security/advisories/)涵盖 GGUF、服务端和 RPC。使用可信来源的模型与受维护的运行时，核对选定版本的公告并保留回环绑定。
+[llama.cpp 安全公告](https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v)的受影响范围包含 b7524。[curl 8.6.0 安全公告](https://curl.se/docs/vuln-8.6.0.html)列有已知漏洞，实际影响取决于构建及使用路径。b7524 在此记录为原有运行时的来源。
 
 ## 本地 SHA-256
 
